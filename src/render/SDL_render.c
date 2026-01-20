@@ -1655,6 +1655,9 @@ SDL_Texture *SDL_CreateTextureWithProperties(SDL_Renderer *renderer, SDL_Propert
         SDL_SetTexturePalette(texture, palette);
     }
 
+    // Now set the properties for the new texture
+    props = SDL_GetTextureProperties(texture);
+    
     void *placeholder = SDL_GetPointerProperty(
         SDL_GetTextureProperties(texture->native),
         SDL_PROP_TEXTURE_GPU_TEXTURE_POINTER,
@@ -1666,8 +1669,6 @@ SDL_Texture *SDL_CreateTextureWithProperties(SDL_Renderer *renderer, SDL_Propert
             placeholder);
     }
 
-    // Now set the properties for the new texture
-    props = SDL_GetTextureProperties(texture);
     SDL_SetNumberProperty(props, SDL_PROP_TEXTURE_COLORSPACE_NUMBER, texture->colorspace);
     SDL_SetNumberProperty(props, SDL_PROP_TEXTURE_FORMAT_NUMBER, texture->format);
     SDL_SetNumberProperty(props, SDL_PROP_TEXTURE_ACCESS_NUMBER, texture->access);
